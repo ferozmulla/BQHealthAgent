@@ -1,0 +1,334 @@
+<!DOCTYPE html><html class="dark" lang="en" style=""><head><style data-stitch-cursor=""></style><style data-stitch-scroll-lock=""></style></head><body class="bg-background text-on-surface min-h-screen flex flex-col justify-end"><svg aria-hidden="true" class="inline-defs-container" style="position:absolute;width:0;height:0;overflow:hidden"></svg>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>computeHealth - bigQueryHealthAgent</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<!-- Note: Avenir is typically a local/system font or served via Adobe Fonts. 
+         Using a similar geometric sans-serif fallback for web consistency if Avenir isn't present on system. -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "primary": "#ddb7ff",
+                "on-primary-container": "#400071",
+                "surface-container": "#231e27",
+                "error-container": "#93000a",
+                "on-error-container": "#ffdad6",
+                "on-tertiary": "#432c00",
+                "outline-variant": "#4d4354",
+                "secondary-container": "#3131c0",
+                "on-secondary-fixed": "#07006c",
+                "primary-container": "#b76dff",
+                "on-surface": "#eadfed",
+                "on-tertiary-fixed-variant": "#604100",
+                "tertiary-fixed-dim": "#fabc4e",
+                "surface-tint": "#ddb7ff",
+                "primary-fixed-dim": "#ddb7ff",
+                "outline": "#988d9f",
+                "inverse-primary": "#842bd2",
+                "on-error": "#690005",
+                "tertiary": "#fabc4e",
+                "background": "#16111b",
+                "primary-fixed": "#f0dbff",
+                "inverse-surface": "#eadfed",
+                "surface-container-high": "#2e2832",
+                "surface-container-highest": "#39323d",
+                "on-primary-fixed-variant": "#6900b3",
+                "tertiary-fixed": "#ffdead",
+                "on-tertiary-fixed": "#281900",
+                "surface-variant": "#39323d",
+                "surface-dim": "#16111b",
+                "on-secondary-container": "#b0b2ff",
+                "on-surface-variant": "#cfc2d6",
+                "on-tertiary-container": "#3a2600",
+                "surface-container-low": "#1f1a23",
+                "secondary-fixed": "#e1e0ff",
+                "secondary-fixed-dim": "#c0c1ff",
+                "on-secondary": "#1000a9",
+                "secondary": "#c0c1ff",
+                "surface-bright": "#3d3741",
+                "inverse-on-surface": "#342e38",
+                "on-primary": "#490080",
+                "on-background": "#eadfed",
+                "tertiary-container": "#bd871a",
+                "surface-container-lowest": "#110c15",
+                "on-secondary-fixed-variant": "#2f2ebe",
+                "on-primary-fixed": "#2c0051",
+                "error": "#ffb4ab",
+                "surface": "#16111b"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "xs": "0.25rem",
+                "unit": "4px",
+                "lg": "1.5rem",
+                "xl": "2rem",
+                "margin-desktop": "2.5rem",
+                "sm": "0.5rem",
+                "margin-mobile": "1rem",
+                "gutter": "1.5rem",
+                "md": "1rem"
+        },
+        "fontFamily": {
+                "body-lg": [
+                        "Avenir"
+                ],
+                "display-lg": [
+                        "Avenir"
+                ],
+                "headline-lg": [
+                        "Avenir"
+                ],
+                "body-md": [
+                        "Avenir"
+                ],
+                "label-md": [
+                        "Avenir"
+                ],
+                "label-sm": [
+                        "Avenir"
+                ],
+                "headline-md": [
+                        "Avenir"
+                ]
+        },
+        "fontSize": {
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "1.6",
+                                "fontWeight": "400"
+                        }
+                ],
+                "display-lg": [
+                        "48px",
+                        {
+                                "lineHeight": "1.1",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "800"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "1.2",
+                                "fontWeight": "700"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "1.5",
+                                "fontWeight": "400"
+                        }
+                ],
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "1.4",
+                                "letterSpacing": "0.01em",
+                                "fontWeight": "600"
+                        }
+                ],
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "1.4",
+                                "fontWeight": "600"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "1.3",
+                                "fontWeight": "700"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        body { font-family: 'Avenir', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif; }
+    </style>
+<style data-stitch-cursor=""></style><style data-stitch-scroll-lock=""></style>
+
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface border-b border-outline-variant flex justify-between items-center w-full px-margin-desktop h-16 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<h1 class="font-display-lg text-headline-sm font-bold text-primary tracking-tight flex items-center"><svg class="w-6 h-6 mr-2" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+  <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"></path>
+</svg>BigQuery Health Agent</h1>
+<nav class="hidden md:flex gap-6 h-full items-center">
+<a class="text-primary border-b-2 border-primary font-semibold pb-2 pt-2 h-full flex items-center" href="#">Compute Health</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors pb-2 pt-2 h-full flex items-center hover:text-primary transition-all" href="#">Storage Health</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors pb-2 pt-2 h-full flex items-center hover:text-primary transition-all" href="#">Jobs Health</a>
+<a class="text-on-surface-variant hover:text-on-surface transition-colors pb-2 pt-2 h-full flex items-center hover:text-primary transition-all" href="#">CUDs Health</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-all p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<img alt="analystProfile" class="w-8 h-8 rounded-full border border-outline-variant ml-2" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9mbYUPFMF3dbGVlg-QrYBQFk2ULdAJF27mjWHGJBziJ07bihmzt67Ylt-SUFX6T73GDtnLUSMIfQRQ0K2dJLo2-aloIFR21w44_1mh7AxQhJrvzKZ_Cr5pkgupEGBavpkl3LpxfiLkkp3NsQXUxy3V0zNqg_rynhB3QZigs2V7TzxuUlYnn6wqdhijBvwn6LEKg1oUNu5qiJ29-V2AWhxjmUosNJHTDoNXi0vvML9plcBakw10WyoLox3rRr1v_wnPK5Qj9QFpAY">
+</div>
+</header>
+<!-- Main Content Area -->
+<div class="flex flex-1">
+<!-- Canvas -->
+<main class="flex-1 p-margin-desktop lg:px-12 xl:px-24 flex flex-col gap-8 max-w-7xl mx-auto w-full justify-end">
+<!-- Control Bar -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 w-full">
+  <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 bg-surface-container-low p-4 rounded-xl border border-outline-variant shadow-sm gap-8 md:w-fit">
+    <div class="flex items-center gap-4">
+      <div class="flex flex-col justify-end">
+        <label class="font-label-md text-on-surface-variant mb-1" for="analysis-date">Start Date</label>
+        <div class="relative">
+          <input class="bg-surface border-b border-outline-variant text-on-surface p-2 focus:outline-none focus:border-primary transition-colors font-body-md bg-transparent rounded-none appearance-none cursor-pointer h-[42px]" id="analysis-date" type="date" value="2023-10-01">
+          <span class="material-symbols-outlined absolute right-2 top-2.5 text-on-surface-variant pointer-events-none">calendar_today</span>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center bg-surface border border-outline-variant rounded-lg overflow-hidden h-[42px] mt-auto">
+      <button class="px-4 py-2 font-body-md text-on-surface-variant hover:bg-surface-container-high transition-colors h-full">day</button>
+      <button class="px-4 py-2 font-body-md bg-primary-container text-on-primary-container font-semibold h-full">week</button>
+      <button class="px-4 py-2 font-body-md text-on-surface-variant hover:bg-surface-container-high transition-colors h-full">month</button>
+    </div>
+  </div>
+  <div class="hidden md:block"></div>
+</div>
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 gap-6 md:grid-cols-4">
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-on-surface-variant">On-demand spend</span>
+<span class="material-symbols-outlined text-primary">payments</span>
+</div>
+<span class="font-headline-md text-on-surface">$14,250</span>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant flex flex-col gap-2">
+<div class="flex justify-between items-start">
+<span class="font-label-md text-on-surface-variant">Est. Reservation cost</span>
+<span class="material-symbols-outlined text-primary">bookmark</span>
+</div>
+<span class="font-headline-md text-on-surface">$8,900</span>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant flex flex-col gap-2 relative overflow-hidden">
+<div class="absolute inset-0 bg-primary opacity-10"></div>
+<div class="flex justify-between items-start relative z-10">
+<span class="font-label-md text-primary font-bold">Proj. Savings $</span>
+<span class="material-symbols-outlined text-primary">trending_up</span>
+</div>
+<span class="font-headline-md text-primary relative z-10">$5,350</span>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant flex flex-col gap-2 relative overflow-hidden">
+<div class="absolute inset-0 bg-primary opacity-10"></div>
+<div class="flex justify-between items-start relative z-10">
+<span class="font-label-md text-primary font-bold">Proj. Savings %</span>
+<span class="material-symbols-outlined text-primary">percent</span>
+</div>
+<span class="font-headline-md text-primary relative z-10">37.5%</span>
+</div>
+</div>
+<!-- Charts Area -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-4">
+<!-- Spend Analysis Bar Chart Container -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant flex flex-col gap-6">
+<div class="flex justify-between items-center">
+<h2 class="font-headline-md text-on-surface">Spend Trend</h2>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<!-- Mock Bar Chart -->
+<div class="flex-1 flex gap-4 mt-4 relative h-[900px]">
+<!-- Y Axis Labels -->
+<div class="flex flex-col justify-between text-xs font-label-md text-on-surface-variant pb-6 w-8 text-right z-20">
+<span class="">$4k</span>
+<span class="">$3k</span>
+<span class="">$2k</span>
+<span class="">$1k</span>
+<span class="">$0</span>
+</div>
+<div class="flex-1 flex items-end gap-2 relative">
+<!-- Y Axis Lines -->
+<div class="absolute inset-0 flex flex-col justify-between z-0 pointer-events-none pb-6">
+<div class="border-t border-outline-variant w-full h-0 opacity-30 mt-[0.5rem]"></div>
+<div class="border-t border-outline-variant w-full h-0 opacity-30"></div>
+<div class="border-t border-outline-variant w-full h-0 opacity-30"></div>
+<div class="border-t border-outline-variant w-full h-0 opacity-30"></div>
+<div class="border-t border-outline w-full h-0"></div>
+</div>
+<!-- Bars -->
+<div class="flex-1 bg-primary/40 rounded-t-sm h-[30%] relative z-10 hover:bg-primary transition-colors cursor-pointer group mb-6">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$1.2k</div>
+</div>
+<div class="flex-1 bg-primary/40 rounded-t-sm h-[45%] relative z-10 hover:bg-primary transition-colors cursor-pointer group mb-6">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$1.8k</div>
+</div>
+<div class="flex-1 bg-primary/40 rounded-t-sm h-[22.5%] relative z-10 hover:bg-primary transition-colors cursor-pointer group mb-6">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$0.9k</div>
+</div>
+<div class="flex-1 bg-primary rounded-t-sm h-[65%] relative z-10 hover:bg-primary-fixed transition-colors cursor-pointer group mb-6">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$2.6k</div>
+</div>
+<div class="flex-1 bg-primary/40 rounded-t-sm h-[52.5%] relative z-10 hover:bg-primary transition-colors cursor-pointer group mb-6">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$2.1k</div>
+</div>
+<div class="flex-1 bg-primary/40 rounded-t-sm h-[35%] relative z-10 hover:bg-primary transition-colors cursor-pointer group mb-6">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$1.4k</div>
+</div>
+<div class="flex-1 bg-secondary rounded-t-sm h-[77.5%] relative z-10 hover:bg-secondary-fixed transition-colors cursor-pointer group mb-6">
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-2 py-1 rounded text-xs opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">$3.1k</div>
+</div>
+</div>
+</div>
+<div class="flex justify-between font-label-md text-on-surface-variant mt-2 px-2 text-xs ml-12">
+<span class="">mon</span><span class="">tue</span><span class="">wed</span><span class="">thu</span><span class="">fri</span><span class="">sat</span><span class="">sun</span>
+</div>
+</div>
+<!-- Slot Utilization Trend Container -->
+<div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant flex flex-col gap-6">
+<div class="flex justify-between items-center">
+<h2 class="font-headline-md text-on-surface">Slot Utilization Trend</h2>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<!-- Mock Visual -->
+<div class="flex-1 flex gap-4 mt-4 relative h-[900px]">
+<!-- Y Axis Labels -->
+<div class="flex flex-col justify-between text-xs font-label-md text-on-surface-variant pb-6 w-10 text-right z-20"><span class="">2,500</span><span class="">2,000</span><span class="">1,500</span><span class="">1,000</span><span class="">500</span><span class="">0</span></div>
+<div class="flex-1 relative overflow-hidden rounded-md border-b border-outline-variant mb-6">
+<div class="absolute inset-0 flex flex-col justify-between z-0 pointer-events-none">
+<div class="border-t border-outline-variant w-full h-0 opacity-30 mt-[0.5rem]"></div>
+<div class="border-t border-outline-variant w-full h-0 opacity-30"></div>
+<div class="border-t border-outline-variant w-full h-0 opacity-30"></div>
+<div class="border-t border-outline-variant w-full h-0 opacity-30"></div>
+<div class="w-full h-0"></div>
+</div>
+<svg class="absolute inset-0 w-full h-full z-10" preserveAspectRatio="none" viewBox="0 0 100 100"><defs><linearGradient id="utilGradient" x1="0" x2="0" y1="0" y2="1"><stop class="text-primary" offset="0%" stop-color="currentColor" stop-opacity="0.3"></stop><stop class="text-primary" offset="100%" stop-color="currentColor" stop-opacity="0"></stop></linearGradient></defs><path class="text-primary" d="M 0 60 C 8 60, 8 40, 16.6 40 C 25 40, 25 55, 33.3 55 C 41.6 55, 41.6 20, 50 20 C 58.3 20, 58.3 30, 66.6 30 C 75 30, 75 50, 83.3 50 C 91.6 50, 91.6 15, 100 15 L 100 100 L 0 100 Z" fill="url(#utilGradient)"></path><path class="text-primary" d="M 0 60 C 8 60, 8 40, 16.6 40 C 25 40, 25 55, 33.3 55 C 41.6 55, 41.6 20, 50 20 C 58.3 20, 58.3 30, 66.6 30 C 75 30, 75 50, 83.3 50 C 91.6 50, 91.6 15, 100 15" fill="none" stroke="currentColor" stroke-width="2"></path></svg>
+</div>
+</div>
+<div class="flex justify-between font-label-md text-on-surface-variant mt-2 px-2 text-xs ml-14">
+<span class="">mon</span><span class="">tue</span><span class="">wed</span><span class="">thu</span><span class="">fri</span><span class="">sat</span><span class="">sun</span>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+
+</body></html>

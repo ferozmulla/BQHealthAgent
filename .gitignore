@@ -1,0 +1,32 @@
+# Virtual Environments
+.venv/
+backend/.venv/
+venv/
+env/
+
+# Node/Frontend
+node_modules/
+frontend/node_modules/
+dist/
+build/
+frontend/dist/
+
+# Python Cache & Artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# OS Files
+.DS_Store
+thumbs.db
+
+# Environment Variables / Secrets
+.env
+.env.*
+*.local
+
+# IDEs
+.vscode/
+.idea/
