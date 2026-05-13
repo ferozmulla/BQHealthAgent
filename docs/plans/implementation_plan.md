@@ -30,14 +30,14 @@ This plan outlines the structured development of the BigQuery Health & Efficienc
 **Description:** Initialize the project structure for both backend and frontend, configure Tailwind CSS with the Google Stitch design tokens, and establish the master layout shell.
 
 **Acceptance criteria:**
-- [ ] Backend initialized with FastAPI and a running health check endpoint (`/api/health`).
-- [ ] Frontend initialized using Vite React template, with Tailwind CSS imported and custom colors/typography configured in `index.css`.
-- [ ] Base Layout component implemented (Sidebar navigation and main stage) replicating the structure and class names from `designs/compute_health_dashboard.html`.
+- [x] Backend initialized with FastAPI and a running health check endpoint (`/api/health`).
+- [x] Frontend initialized using Vite React template, with Tailwind CSS imported and custom colors/typography configured in `index.css`.
+- [x] Base Layout component implemented (Sidebar navigation and main stage) replicating the structure and class names from `designs/compute_health_dashboard.html`.
 
 **Verification:**
-- [ ] Tests pass: `npm test` (frontend) and `pytest` (backend)
-- [ ] Build succeeds: `npm run build`
-- [ ] Manual check: Run both dev servers and verify the layout shell renders correctly with the dark mode theme.
+- [x] Tests pass: `npm test` (frontend) and `pytest` (backend)
+- [x] Build succeeds: `npm run build`
+- [x] Manual check: Run both dev servers and verify the layout shell renders correctly with the dark mode theme.
 
 **Dependencies:** None
 
@@ -53,9 +53,9 @@ This plan outlines the structured development of the BigQuery Health & Efficienc
 ---
 
 ### Checkpoint: Foundation
-- [ ] Backend responds to `/api/health` successfully.
-- [ ] Frontend layout shell renders using the correct Google Stitch design tokens.
-- [ ] Review base styling implementation before feature implementation.
+- [x] Backend responds to `/api/health` successfully.
+- [x] Frontend layout shell renders using the correct Google Stitch design tokens.
+- [x] Review base styling implementation before feature implementation.
 
 ---
 
